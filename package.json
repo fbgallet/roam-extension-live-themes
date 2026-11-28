@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "build": "roamjs-scripts build --depot",
-    "dev": "roamjs-scripts dev --depot"
+    "dev": "roamjs-scripts dev --depot",
+    "check:css": "node scripts/check-css-performance.mjs"
   },
   "keywords": ["roam-research", "roam-depot", "css", "theme", "theming", "ai", "llm", "live-ai"],
   "author": "Fabrice Gallet",

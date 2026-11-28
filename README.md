@@ -90,6 +90,12 @@ After each change, Live Themes checks that text stays **readable** (enough contr
 - **Allow editing the whole [[roam/css]] page**: lets the model also modify your other CSS, only when you explicitly ask for it (off by default).
 - **Disable Live Themes CSS (emergency)**: same as the command above.
 
+## Speed
+
+Roam restyles thousands of elements at once (opening a popup, changing page, switching between light and dark), so a few CSS habits make it noticeably slower. Generated themes are checked for them, and the review banner names the selectors involved: transitions on every property (`transition: all`, or a transition that names no property), a transition or animation on every element (`*`), a pseudo-element after a space (`.roam-article ::selection`, which means "every descendant"), and `:has()` searches that cover a whole subtree. The model is also told to avoid them.
+
+The starter themes end with a **Performance** section that switches off Roam's own all-property transitions on fold arrows and indent guides. With it, a starter theme restyles a page of about 9,000 elements roughly 16 ms faster than Roam with no theme (62 ms). The **Faster Roam** proposal adds the same section to any theme.
+
 ## Where your theme is stored
 
 Roam applies the styles written on its `[[roam/css]]` page. Live Themes writes the active theme there, under a block named **`Live Themes`**, split into small collapsed blocks by topic (_Colors_, _Typography_, _Dark mode_…). Everything else on this page (CSS you or other tools added before) is left untouched, and stays applied under your theme. Other themes are stored in the extension's settings until you activate them.
