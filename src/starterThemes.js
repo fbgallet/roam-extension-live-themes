@@ -10,6 +10,8 @@
 // short sections with stable names, a complete dark mode for Blueprint
 // controls and popups. So a later request ("warmer accent", "bigger text")
 // becomes a small delta, typically on the "Palette" or "Dark palette" section.
+// The template ends with a "Performance" section that switches off Roam's
+// all-property transitions on fold arrows and indent guides.
 
 const VARS = [
   "bg", "bg-soft", "bg-sunken", "surface",
@@ -54,6 +56,17 @@ ${[0, 1, 2, 3, 4]
 }
 .rm-heading-level-2 > .rm-block-main .rm-block__input {
   color: var(--theme-link);
+}`;
+
+// Roam gives these three transition: all (100ms, 100ms, 0.3s), costly at each
+// style recalculation of a large page.
+const PERFORMANCE_SECTION = `
+
+/* === Performance === */
+.rm-caret,
+.rm-multibar,
+.rm-bullet::after {
+  transition: none;
 }`;
 
 const googleFontsUrl = (families) =>
@@ -1255,7 +1268,7 @@ body .rm-autocomplete__preview {
 .rm-dark-theme .rm-code-block .cmt-variable-2,
 .rm-dark-theme .rm-code-block .cmt-bracket {
   color: var(--theme-text);
-}${levels ? LEVELS_SECTION : ""}`;
+}${levels ? LEVELS_SECTION : ""}${PERFORMANCE_SECTION}`;
 }
 
 export const STARTER_THEMES = [
@@ -1542,7 +1555,7 @@ export const starterThemeCss = (id) => {
 
 // Bump when the starter CSS changes (fixes, newly covered Roam elements), so
 // that themes created from an older version can be updated.
-export const STARTER_VERSION = 1;
+export const STARTER_VERSION = 2;
 
 /**
  * What a theme created from a starter keeps of its origin: the starter id,

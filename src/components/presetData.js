@@ -175,7 +175,7 @@ export const PRESET_GROUPS = [
       {
         label: "Hover highlight",
         prompt:
-          "Give the block row under the mouse a very subtle background (the row itself, not its children) with slightly rounded corners and a short transition, with a dark mode variant. Nothing else changes.",
+          "Give the block row under the mouse a very subtle background (the row itself, not its children) with slightly rounded corners and a short transition on the background color only, with a dark mode variant. Nothing else changes.",
       },
       {
         label: "Editing block",
@@ -461,6 +461,11 @@ export const PRESET_GROUPS = [
           { key: "change", label: "Change", placeholder: "e.g. bigger text and a light grey background" },
         ],
         prompt: "Change the {element}: {change}. Do not change anything else.",
+      },
+      {
+        label: "Faster Roam",
+        prompt:
+          "Add a section named \"Performance\" containing exactly this rule and nothing else: .rm-caret, .rm-multibar, .rm-bullet::after { transition: none; } It switches off Roam's own all-property transitions on fold arrows and indent guides, which makes every full restyle of the page faster. Change nothing else.",
       },
     ],
   },
