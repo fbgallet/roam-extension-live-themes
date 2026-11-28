@@ -7,6 +7,7 @@ import { describeChanges, parseProposal, resolveProposal } from "./patches";
 import { isDarkMode } from "../utils/darkMode";
 import { DEFAULTS, getSetting, KEYS } from "../storage";
 import { buildDomContext } from "./domInspector";
+import { lintPerformance } from "../utils/cssPerformance";
 import { findUntrustedUrls, untrustedUrlWarning, validateCss } from "../utils/cssValidate";
 import { normalizeSelector, scanCssRules } from "../utils/cssRules";
 import { isKnownRoamClass } from "./roamClasses";
@@ -327,6 +328,6 @@ export async function generateTheme({
       ...lintCss(resolved.liveThemesCss),
       ...newUntrustedUrls(resolved, [currentCss, ...baseBlocks.map((b) => b.css)]).map(untrustedUrlWarning),
     ],
-    notes: [...lintSelectors(resolved.liveThemesCss), ...lintBlueprintControls(resolved.liveThemesCss)],
+    notes: [...lintSelectors(resolved.liveThemesCss), ...lintBlueprintControls(resolved.liveThemesCss), ...lintPerformance(resolved.liveThemesCss)],
   };
 }
